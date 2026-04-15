@@ -1,0 +1,44 @@
+searxng:
+  base_url: "https://searxng.cynerza.in"
+  search_path: "/search"
+  format: "json"
+  max_pages: 3
+  categories: "general"
+  language: "en"
+  timeout: 15
+  retry_attempts: 3
+  retry_wait_seconds: 2
+
+scraping:
+  allowed_domains:
+    - "magicbricks.com"
+    - "99acres.com"
+  max_results_per_query: 30
+  min_score_threshold: 5
+  download_delay: 2.5
+  concurrent_requests: 4
+  autothrottle_enabled: true
+  autothrottle_target_concurrency: 3.0
+  playwright_headless: true
+  navigation_timeout: 45000
+  page_load_wait: "networkidle"
+  use_playwright_for:
+    - "magicbricks.com"
+    - "99acres.com"
+  capture_xhr_for:
+    - "magicbricks.com"
+    - "99acres.com"
+
+export:
+  output_dir: "./output"
+  formats:
+    - "json"
+    - "jsonl"
+  save_raw_html: false
+  raw_html_dir: "./output/raw_html"
+
+logging:
+  level: "INFO"
+  format: "console"   # "console" or "json"
+  log_dir: "./logs"
+  failed_urls_log: "./logs/failed_urls.log"
